@@ -1,0 +1,112 @@
+{% extends 'analyzer/base.html' %}
+{% block title %}CSV Insight Lab | Smart Data Analysis{% endblock %}
+
+{% block content %}
+<div class="notion-container">
+  <!-- Hero Section -->
+<!-- Hero Section -->
+<div class="notion-hero" style="display: flex; justify-content: center; align-items: center; min-height: 80vh;">
+    <div class="hero-content" style="text-align: center; max-width: 800px; width: 100%; padding: 0 20px;">
+      
+      
+      <h1 class="hero-title">
+        Transform Your Data Into
+        <span class="gradient-text">Actionable Insights</span>
+      </h1>
+      
+      <p class="hero-description" style="text-align: center; margin: 0 auto; max-width: 600px;">
+    Upload any CSV file and get instant insights with AI-powered analysis, 
+    beautiful visualizations, and predictive modeling. No coding required.
+</p>
+      
+      <div class="hero-actions" style="display: flex; justify-content: center; gap: 15px;">
+        <a href="{% url 'upload_csv' %}" class="notion-button primary hero-cta">
+          <i class="fas fa-upload"></i>
+          Start Analyzing
+        </a>
+      </div>
+    </div>
+</div>
+  <!-- Features Section -->
+  <div class="notion-section">
+    <h2 class="section-title">Why Choose CSV Insight Lab?</h2>
+    <p class="section-subtitle">Everything you need to understand your data in seconds</p>
+    
+    <div class="notion-grid">
+      <div class="notion-block feature-card" style="animation: fadeInUp 0.6s ease-out 0.1s both;">
+        <div class="feature-icon">
+          <i class="fas fa-bolt"></i>
+        </div>
+        <h3>Lightning Fast</h3>
+        <p>Upload any CSV file and get comprehensive statistics, data quality insights, and pattern detection in seconds.</p>
+        <div class="feature-highlight">⚡ Instant Results</div>
+      </div>
+
+      <div class="notion-block feature-card" style="animation: fadeInUp 0.6s ease-out 0.2s both;">
+        <div class="feature-icon">
+          <i class="fas fa-chart-bar"></i>
+        </div>
+        <h3>Smart Visualizations</h3>
+        <p>Automatically generated charts and graphs that adapt to your data type, making trends and patterns crystal clear.</p>
+        <div class="feature-highlight">📊 Auto-Generated</div>
+      </div>
+
+      <div class="notion-block feature-card" style="animation: fadeInUp 0.6s ease-out 0.3s both;">
+        <div class="feature-icon">
+          <i class="fas fa-robot"></i>
+        </div>
+        <h3>AI-Powered Insights</h3>
+        <p>Machine learning models detect anomalies, suggest correlations, and provide plain-English explanations of your data.</p>
+        <div class="feature-highlight">🤖 AI Smart</div>
+      </div>
+
+      <div class="notion-block feature-card" style="animation: fadeInUp 0.6s ease-out 0.4s both;">
+        <div class="feature-icon">
+          <i class="fas fa-broom"></i>
+        </div>
+        <h3>Data Cleaning</h3>
+        <p>Intelligent tools to handle missing values, correct data types, remove duplicates, and prepare your data for analysis.</p>
+        <div class="feature-highlight">🧹 Auto-Clean</div>
+      </div>
+
+      <div class="notion-block feature-card" style="animation: fadeInUp 0.6s ease-out 0.5s both;">
+        <div class="feature-icon">
+          <i class="fas fa-robot"></i>
+        </div>
+        <h3>Future Predictions</h3>
+        <p>Predict future trends using advanced ML models including Linear, Polynomial, and KNN regression techniques.</p>
+        <div class="feature-highlight">🔮 Predict Future</div>
+      </div>
+
+      <div class="notion-block feature-card" style="animation: fadeInUp 0.6s ease-out 0.6s both;">
+        <div class="feature-icon">
+          <i class="fas fa-briefcase"></i>
+        </div>
+        <h3>Personal Workspace</h3>
+        <p>All your uploaded files, analyses, and forecasts are automatically saved in your personal workspace for easy access.</p>
+        <div class="feature-highlight">💼 Your Space</div>
+      </div>
+    </div>
+  </div>
+
+  <!-- How It Works Section -->
+  
+  <!-- CTA Section -->
+  <div class="notion-section text-center">
+    <div class="cta-block enhanced-cta">
+      <h2>Ready to Transform Your Data?</h2>
+      <p>Join thousands of users who are already making better decisions with their data</p>
+      <div class="cta-buttons">
+        <a href="{% url 'upload_csv' %}" class="notion-button primary cta-btn">
+          <i class="fas fa-upload"></i>
+          Start Analyzing Now
+        </a>
+        <a href="{% url 'features' %}" class="notion-button secondary cta-btn">
+          <i class="fas fa-star"></i>
+          Explore Features
+        </a>
+      </div>
+    </div>
+  </div>
+</div>
+{% endblock %} 

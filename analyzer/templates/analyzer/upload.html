@@ -1,0 +1,146 @@
+{% extends 'analyzer/base.html' %}
+{% block title %}Upload CSV | DataInsight{% endblock %}
+
+{% block content %}
+<div style="max-width: 800px; margin: 0 auto; padding: 1rem 0.5rem;">
+  <!-- Header -->
+  <div class="notion-header text-center" style="margin-bottom: 3rem;">
+    <h1 class="notion-title" style="animation: fadeInUp 1s ease-out;">
+      <i class="fas fa-upload" style="color: var(--notion-blue); margin-right: 0.5rem;"></i>
+      Upload Your CSV
+    </h1>
+    <p class="notion-subtitle" style="animation: fadeInUp 1s ease-out 0.2s both;">
+      Upload any CSV file to start analyzing your data with AI-powered insights and visualizations.
+    </p>
+  </div>
+
+  <!-- Upload Form -->
+  <div class="notion-block" style="animation: fadeInUp 0.8s ease-out 0.4s both;">
+    <form method="post" enctype="multipart/form-data" class="upload-form">
+      {% csrf_token %}
+      
+      <div class="form-group">
+        <label class="form-label">
+          <i class="fas fa-file-csv" style="color: var(--notion-blue); margin-right: 0.5rem;"></i>
+          Select CSV File
+        </label>
+        <input type="file" name="csv_file" accept=".csv" required class="form-control" id="csvFileInput" style="padding: 1rem; border: 2px dashed var(--notion-border); background: var(--notion-bg-secondary);">
+        <small style="color: var(--notion-text-secondary); margin-top: 0.5rem; display: block;">
+          Supported formats: CSV files up to 10MB
+        </small>
+        <div id="selectedFileName" style="margin-top: 0.5rem; color: var(--notion-blue); font-weight: 500; display: none;">
+          Selected: <span id="fileNameText"></span>
+        </div>
+      </div>
+      
+      <button type="submit" class="btn btn-primary btn-lg" style="width: 100%; margin-top: 1rem;">
+        <i class="fas fa-upload"></i>
+        Upload & Analyze
+      </button>
+    </form>
+  </div>
+
+  {% if filename %}
+    <!-- Summary Options -->
+    <div class="notion-section" style="margin-top: 3rem;">
+      <h2 class="notion-section-title">
+        <i class="fas fa-list-check" style="color: var(--notion-blue); margin-right: 0.5rem;"></i>
+        Choose Analysis Type
+      </h2>
+      
+      <div class="grid grid-2">
+        <div class="notion-block" style="animation: fadeInUp 0.6s ease-out 0.6s both; text-align: center;">
+          <div class="notion-icon blue mb-3" style="margin: 0 auto 1rem auto;">
+            <i class="fas fa-table"></i>
+          </div>
+          <h3>Data Summary</h3>
+          <p>Get comprehensive statistics, data quality insights, and pattern detection.</p>
+          <a href="/analyze/data/?file={{ filename }}" class="btn btn-primary" style="margin-top: 1rem;">
+            <i class="fas fa-arrow-right"></i>
+            View Summary
+          </a>
+        </div>
+
+        <div class="notion-block" style="animation: fadeInUp 0.6s ease-out 0.7s both; text-align: center;">
+          <div class="notion-icon green mb-3" style="margin: 0 auto 1rem auto;">
+            <i class="fas fa-chart-bar"></i>
+          </div>
+          <h3>Graph Summary</h3>
+          <p>Visualize your data with automatically generated charts and graphs.</p>
+          <a href="/analyze/graph/?file={{ filename }}" class="btn btn-primary" style="margin-top: 1rem;">
+            <i class="fas fa-arrow-right"></i>
+            View Graphs
+          </a>
+        </div>
+
+        <div class="notion-block" style="animation: fadeInUp 0.6s ease-out 0.8s both; text-align: center;">
+          <div class="notion-icon orange mb-3" style="margin: 0 auto 1rem auto;">
+            <i class="fas fa-broom"></i>
+          </div>
+          <h3>Data Cleaning</h3>
+          <p>Clean and prepare your data with intelligent tools and suggestions.</p>
+          <a href="/analyze/clean/?file={{ filename }}" class="btn btn-primary" style="margin-top: 1rem;">
+            <i class="fas fa-arrow-right"></i>
+            Clean Data
+          </a>
+        </div>
+
+        <div class="notion-block" style="animation: fadeInUp 0.6s ease-out 0.9s both; text-align: center;">
+          <div class="notion-icon red mb-3" style="margin: 0 auto 1rem auto;">
+            <i class="fas fa-robot"></i>
+          </div>
+          <h3>AI Prediction Tool</h3>
+          <p>Train machine learning models to predict values using your data.</p>
+          <a href="/analyze/forecast/?file={{ filename }}" class="btn btn-primary" style="margin-top: 1rem;">
+            <i class="fas fa-arrow-right"></i>
+            Start Prediction
+          </a>
+        </div>
+      </div>
+    </div>
+  {% endif %}
+</div>
+
+<style>
+@keyframes fadeInUp {
+  from {
+    opacity: 0;
+    transform: translateY(30px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+.upload-form {
+  display: flex;
+  flex-direction: column;
+  gap: 1rem;
+}
+
+@media (max-width: 768px) {
+  .grid-2 {
+    grid-template-columns: 1fr;
+  }
+}
+</style>
+
+<script>
+document.addEventListener('DOMContentLoaded', function() {
+    const fileInput = document.getElementById('csvFileInput');
+    const selectedFileName = document.getElementById('selectedFileName');
+    const fileNameText = document.getElementById('fileNameText');
+    
+    fileInput.addEventListener('change', function(e) {
+        const file = e.target.files[0];
+        if (file) {
+            fileNameText.textContent = file.name;
+            selectedFileName.style.display = 'block';
+        } else {
+            selectedFileName.style.display = 'none';
+        }
+    });
+});
+</script>
+{% endblock %} 

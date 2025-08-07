@@ -1,0 +1,259 @@
+<nav class="custom-navbar">
+  <div class="navbar-container">
+    <a class="navbar-logo" href="/">
+      <i class="fas fa-chart-bar"></i>
+      Data<span>Insight</span>
+    </a>
+    
+    <button class="navbar-toggler d-block d-md-none" type="button" aria-label="Toggle navigation" onclick="document.getElementById('navbarLinks').classList.toggle('show')">
+      <span class="navbar-toggler-icon"><i class="fas fa-bars"></i></span>
+    </button>
+
+    <div class="navbar-links" id="navbarLinks">
+      <a href="/analyze/">Upload</a>
+      {% if user.is_authenticated %}
+        <a href="/workspace/">Workspace</a>
+      {% endif %}
+      <a href="/tutorial/">Tutorial</a>
+      <a href="/features/">Features</a>
+      
+    </div>
+    
+    <div class="navbar-profile">
+      {% if user.is_authenticated %}
+        <div class="user-menu">
+          <a href="{% url 'profile' %}" class="user-link">
+            <i class="fas fa-user-circle"></i>
+            <span>{{ user.username }}</span>
+          </a>
+          <div class="dropdown-menu">
+            <a href="{% url 'profile' %}">
+              <i class="fas fa-user"></i> Profile
+            </a>
+            <a href="{% url 'logout' %}">
+              <i class="fas fa-sign-out-alt"></i> Sign Out
+            </a>
+          </div>
+        </div>
+      {% else %}
+        <div class="auth-buttons">
+          <a href="{% url 'login' %}" class="btn-login" style="color: var(--primary);">Log In</a>
+          <a href="{% url 'signup' %}" class="btn-signup" style="color: var(--primary);">Sign Up</a>
+        </div>
+      {% endif %}
+    </div>
+  </div>
+</nav>
+
+<style>
+.custom-navbar {
+    background: white;
+    box-shadow: 0 2px 10px rgba(0,0,0,0.1);
+    position: sticky;
+    top: 0;
+    z-index: 1000;
+    padding: 1rem 0;
+}
+
+.navbar-container {
+    max-width: 1400px;
+    margin: 0 auto;
+    padding: 0 2rem;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+}
+
+.navbar-logo {
+    font-size: 1.8rem;
+    font-weight: 700;
+    color: var(--primary);
+    text-decoration: none;
+    display: flex;
+    align-items: center;
+}
+
+.navbar-logo span {
+    color: var(--accent);
+}
+
+.navbar-links {
+    display: flex;
+    gap: 2rem;
+    align-items: center;
+}
+
+.navbar-links a {
+    text-decoration: none;
+    color: var(--dark);
+    font-weight: 500;
+    transition: all 0.3s ease;
+    position: relative;
+}
+
+.navbar-links a:hover {
+    color: var(--primary);
+}
+
+.navbar-links a::after {
+    content: '';
+    position: absolute;
+    width: 0;
+    height: 2px;
+    bottom: -5px;
+    left: 0;
+    background-color: var(--primary);
+    transition: width 0.3s ease;
+}
+
+.navbar-links a:hover::after {
+    width: 100%;
+}
+
+.navbar-profile {
+    display: flex;
+    align-items: center;
+}
+
+.user-menu {
+    position: relative;
+}
+
+.user-link {
+    display: flex;
+    align-items: center;
+    gap: 0.5rem;
+    text-decoration: none;
+    color: var(--dark);
+    font-weight: 500;
+    padding: 0.5rem 1rem;
+    border-radius: 8px;
+    transition: all 0.3s ease;
+}
+
+.user-link:hover {
+    background: var(--light);
+    color: var(--primary);
+}
+
+.user-link i {
+    font-size: 1.2rem;
+    color: var(--primary);
+}
+
+.dropdown-menu {
+    position: absolute;
+    top: 100%;
+    right: 0;
+    background: white;
+    border-radius: 8px;
+    box-shadow: 0 5px 15px rgba(0,0,0,0.1);
+    min-width: 150px;
+    opacity: 0;
+    visibility: hidden;
+    transform: translateY(-10px);
+    transition: all 0.3s ease;
+    z-index: 1000;
+}
+
+.user-menu:hover .dropdown-menu {
+    opacity: 1;
+    visibility: visible;
+    transform: translateY(0);
+}
+
+.dropdown-menu a {
+    display: flex;
+    align-items: center;
+    gap: 0.5rem;
+    padding: 0.75rem 1rem;
+    text-decoration: none;
+    color: var(--dark);
+    transition: all 0.3s ease;
+    border-bottom: 1px solid #f0f0f0;
+}
+
+.dropdown-menu a:last-child {
+    border-bottom: none;
+}
+
+.dropdown-menu a:hover {
+    background: var(--light);
+    color: var(--primary);
+}
+
+.auth-buttons {
+    display: flex;
+    gap: 1rem;
+    align-items: center;
+}
+
+.btn-login, .btn-signup {
+    padding: 0.6rem 1.2rem;
+    border-radius: 6px;
+    text-decoration: none;
+    font-weight: 600;
+    transition: all 0.3s ease;
+}
+
+.btn-login {
+    background: transparent;
+    border: 2px solid var(--primary);
+    color: var(--primary);
+}
+
+.btn-login:hover {
+    background: var(--primary);
+    color: white;
+}
+
+.btn-signup {
+    background: var(--primary);
+    border: 2px solid var(--primary);
+    color: white;
+}
+
+.btn-signup:hover {
+    background: var(--secondary);
+    border-color: var(--secondary);
+}
+
+.navbar-toggler {
+  background: none;
+  border: none;
+  font-size: 1.5rem;
+  color: var(--notion-blue);
+  margin-left: 1rem;
+  cursor: pointer;
+  display: none;
+}
+@media (max-width: 768px) {
+  .navbar-toggler {
+    display: block;
+  }
+  .navbar-links {
+    display: none;
+    flex-direction: column;
+    gap: 0.5rem;
+    width: 100%;
+    background: var(--notion-bg);
+    position: absolute;
+    left: 0;
+    top: 60px;
+    z-index: 1001;
+    box-shadow: 0 2px 8px rgba(0,0,0,0.04);
+    padding: 1rem 0.5rem;
+  }
+  .navbar-links.show {
+    display: flex;
+  }
+}
+</style>
+<script>
+// Close mobile menu on link click
+Array.from(document.querySelectorAll('.navbar-links a')).forEach(function(link) {
+  link.addEventListener('click', function() {
+    document.getElementById('navbarLinks').classList.remove('show');
+  });
+});
+</script> 

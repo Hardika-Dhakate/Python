@@ -1,0 +1,228 @@
+{% extends 'analyzer/base.html' %}
+
+{% block title %}Glossary - CSV Insight Lab{% endblock %}
+
+{% block content %}
+<div class="notion-container">
+    <!-- Header Section -->
+    <div class="notion-header">
+        <h1 class="notion-title">Glossary</h1>
+        <p class="notion-subtitle">Understanding data science terms in simple language</p>
+    </div>
+
+    <!-- Quick Navigation -->
+    <div class="notion-section">
+        <div class="quick-nav">
+            <a href="#statistical" class="nav-link">Statistical Terms</a>
+            <a href="#machine-learning" class="nav-link">Machine Learning</a>
+            <a href="#data-analysis" class="nav-link">Data Analysis</a>
+        </div>
+    </div>
+
+    <!-- Statistical Terms Section -->
+    <div class="notion-section" id="statistical">
+        <h2 class="section-title">Statistical Terms</h2>
+        <div class="notion-grid">
+            <!-- R² Score -->
+            <div class="notion-block" style="animation: fadeInUp 0.6s ease-out 1s both;">
+                <h3>R² Score (R-squared)</h3>
+                <p><strong>Definition:</strong> A measure of how well your model fits the data. Ranges from 0 to 1, where 1 means perfect prediction.</p>
+                <p><strong>Simple Explanation:</strong> Think of it as a "grade" for your model. 90% (0.9) is excellent, 70% (0.7) is good, below 50% (0.5) needs improvement.</p>
+                <p><strong>Example:</strong> If R² = 0.85, your model explains 85% of the patterns in your data.</p>
+            </div>
+
+            <!-- Mean -->
+            <div class="notion-block" style="animation: fadeInUp 0.6s ease-out 2s both;">
+                <h3>Mean</h3>
+                <p><strong>Definition:</strong> The average value of a set of numbers.</p>
+                <p><strong>Simple Explanation:</strong> Add all numbers and divide by how many there are.</p>
+                <p><strong>Example:</strong> Mean of [2, 4, 6, 8] = (2+4+6+8) ÷ 4 = 5</p>
+            </div>
+
+            <!-- Median -->
+            <div class="notion-block" style="animation: fadeInUp 0.6s ease-out 3s both;">
+                <h3>Median</h3>
+                <p><strong>Definition:</strong> The middle value when numbers are arranged in order.</p>
+                <p><strong>Simple Explanation:</strong> The number that splits your data in half.</p>
+                <p><strong>Example:</strong> Median of [1, 3, 5, 7, 9] = 5 (middle number)</p>
+            </div>
+
+            <!-- Mode -->
+            <div class="notion-block" style="animation: fadeInUp 0.6s ease-out 4s both;">
+                <h3>Mode</h3>
+                <p><strong>Definition:</strong> The most frequently occurring value in a dataset.</p>
+                <p><strong>Simple Explanation:</strong> The number that appears most often.</p>
+                <p><strong>Example:</strong> Mode of [1, 2, 2, 3, 4, 2, 5] = 2 (appears 3 times)</p>
+            </div>
+
+            <!-- Outlier -->
+            <div class="notion-block" style="animation: fadeInUp 0.6s ease-out 5s both;">
+                <h3>Outlier</h3>
+                <p><strong>Definition:</strong> A data point that is significantly different from other values.</p>
+                <p><strong>Simple Explanation:</strong> A value that stands out as unusual compared to the rest.</p>
+                <p><strong>Example:</strong> In [1, 2, 3, 4, 100], the 100 is an outlier.</p>
+            </div>
+
+            <!-- Correlation -->
+            <div class="notion-block" style="animation: fadeInUp 0.6s ease-out 6s both;">
+                <h3>Correlation</h3>
+                <p><strong>Definition:</strong> A measure of how two variables are related to each other.</p>
+                <p><strong>Simple Explanation:</strong> Shows if two things move together (positive) or opposite (negative).</p>
+                <p><strong>Example:</strong> Height and weight usually have positive correlation (taller people tend to weigh more).</p>
+            </div>
+        </div>
+    </div>
+
+    <!-- Machine Learning Terms Section -->
+    <div class="notion-section" id="machine-learning">
+        <h2 class="section-title">Machine Learning Terms</h2>
+        <div class="notion-grid">
+            <!-- Linear Regression -->
+            <div class="notion-block" style="animation: fadeInUp 0.6s ease-out 7s both;">
+                <h3>Linear Regression</h3>
+                <p><strong>Definition:</strong> A model that finds a straight line relationship between variables.</p>
+                <p><strong>Simple Explanation:</strong> Like drawing a straight line through your data points.</p>
+                <p><strong>Example:</strong> Predicting house price based on square footage.</p>
+            </div>
+
+            <!-- Polynomial Regression -->
+            <div class="notion-block" style="animation: fadeInUp 0.6s ease-out 8s both;">
+                <h3>Polynomial Regression</h3>
+                <p><strong>Definition:</strong> A model that can capture curved relationships in data.</p>
+                <p><strong>Simple Explanation:</strong> Like drawing a curved line through your data points.</p>
+                <p><strong>Example:</strong> Predicting sales that peak during holidays (curved pattern).</p>
+            </div>
+
+            <!-- Multiple Regression -->
+            <div class="notion-block" style="animation: fadeInUp 0.6s ease-out 9s both;">
+                <h3>Multiple Regression</h3>
+                <p><strong>Definition:</strong> A model that uses multiple factors to make predictions.</p>
+                <p><strong>Simple Explanation:</strong> Uses several pieces of information to predict one thing.</p>
+                <p><strong>Example:</strong> Predicting salary using experience, education, and location.</p>
+            </div>
+
+            <!-- KNN -->
+            <div class="notion-block" style="animation: fadeInUp 0.6s ease-out 10s both;">
+                <h3>KNN (K-Nearest Neighbors)</h3>
+                <p><strong>Definition:</strong> A model that finds similar past examples to make predictions.</p>
+                <p><strong>Simple Explanation:</strong> Looks at the most similar previous cases to guess the answer.</p>
+                <p><strong>Example:</strong> Predicting movie rating based on similar movies you liked.</p>
+            </div>
+
+            <!-- Classification -->
+            <div class="notion-block" style="animation: fadeInUp 0.6s ease-out 11s both;">
+                <h3>Classification</h3>
+                <p><strong>Definition:</strong> Predicting categories or groups (not numbers).</p>
+                <p><strong>Simple Explanation:</strong> Putting things into groups or categories.</p>
+                <p><strong>Example:</strong> Predicting if an email is spam or not spam.</p>
+            </div>
+
+            <!-- Regression -->
+            <div class="notion-block" style="animation: fadeInUp 0.6s ease-out 12s both;">
+                <h3>Regression</h3>
+                <p><strong>Definition:</strong> Predicting numbers or continuous values.</p>
+                <p><strong>Simple Explanation:</strong> Predicting a specific number or amount.</p>
+                <p><strong>Example:</strong> Predicting tomorrow's temperature or next month's sales.</p>
+            </div>
+        </div>
+    </div>
+
+    <!-- Data Analysis Terms Section -->
+    <div class="notion-section" id="data-analysis">
+        <h2 class="section-title">Data Analysis Terms</h2>
+        <div class="notion-grid">
+            <!-- Histogram -->
+            <div class="notion-block" style="animation: fadeInUp 0.6s ease-out 13s both;">
+                <h3>Histogram</h3>
+                <p><strong>Definition:</strong> A chart showing how often different values occur.</p>
+                <p><strong>Simple Explanation:</strong> Shows the distribution or spread of your data.</p>
+                <p><strong>Example:</strong> A histogram of ages might show most people are 25-35 years old.</p>
+            </div>
+
+            <!-- Box Plot -->
+            <div class="notion-block" style="animation: fadeInUp 0.6s ease-out 14s both;">
+                <h3>Box Plot</h3>
+                <p><strong>Definition:</strong> A chart showing the spread and outliers in your data.</p>
+                <p><strong>Simple Explanation:</strong> Shows the middle 50% of data and identifies unusual values.</p>
+                <p><strong>Example:</strong> A box plot of salaries shows median, range, and any unusually high/low salaries.</p>
+            </div>
+
+            <!-- Scatter Plot -->
+            <div class="notion-block" style="animation: fadeInUp 0.6s ease-out 15s both;">
+                <h3>Scatter Plot</h3>
+                <p><strong>Definition:</strong> A chart showing the relationship between two variables.</p>
+                <p><strong>Simple Explanation:</strong> Each dot represents one data point with two values.</p>
+                <p><strong>Example:</strong> A scatter plot of height vs weight shows if taller people tend to weigh more.</p>
+            </div>
+
+            <!-- Heatmap -->
+            <div class="notion-block" style="animation: fadeInUp 0.6s ease-out 16s both;">
+                <h3>Heatmap</h3>
+                <p><strong>Definition:</strong> A visual representation of correlations between variables.</p>
+                <p><strong>Simple Explanation:</strong> Uses colors to show how strongly variables are related.</p>
+                <p><strong>Example:</strong> Red might mean strong positive correlation, blue means negative correlation.</p>
+            </div>
+
+            <!-- Missing Values -->
+            <div class="notion-block" style="animation: fadeInUp 0.6s ease-out 17s both;">
+                <h3>Missing Values</h3>
+                <p><strong>Definition:</strong> Empty or undefined data points in your dataset.</p>
+                <p><strong>Simple Explanation:</strong> Holes in your data where information is missing.</p>
+                <p><strong>Example:</strong> A survey where some people didn't answer the age question.</p>
+            </div>
+
+            <!-- Data Cleaning -->
+            <div class="notion-block" style="animation: fadeInUp 0.6s ease-out 18s both;">
+                <h3>Data Cleaning</h3>
+                <p><strong>Definition:</strong> The process of fixing or removing incorrect, incomplete, or duplicate data.</p>
+                <p><strong>Simple Explanation:</strong> Making your data ready for analysis by fixing problems.</p>
+                <p><strong>Example:</strong> Removing duplicate entries or filling in missing ages with the average.</p>
+            </div>
+        </div>
+    </div>
+
+    <!-- Call to Action -->
+    <div class="notion-section text-center">
+        <div class="cta-block">
+            <h2>Ready to Apply Your Knowledge?</h2>
+            <p>Now that you understand the terms, try analyzing your own data</p>
+            <a href="{% url 'upload_csv' %}" class="notion-button primary">Start Analyzing</a>
+        </div>
+    </div>
+</div>
+{% endblock %}
+
+<style>
+@keyframes fadeInUp {
+  from {
+    opacity: 0;
+    transform: translateY(30px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+.grid {
+  display: grid;
+}
+
+.grid-2 {
+  grid-template-columns: repeat(auto-fit, minmax(500px, 1fr));
+}
+
+@media (max-width: 768px) {
+  .grid-2 {
+    grid-template-columns: 1fr;
+  }
+  
+  .notion-title {
+    font-size: 2rem !important;
+  }
+}
+
+html {
+  scroll-behavior: smooth;
+}
+</style> 

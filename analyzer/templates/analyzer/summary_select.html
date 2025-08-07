@@ -1,0 +1,43 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <title>Choose Summary | CSV Insight Lab</title>
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <style>
+        body {
+            background: linear-gradient(120deg, #f8fafc 0%, #e0e7ff 100%);
+            min-height: 100vh;
+        }
+        .main-card {
+            margin-top: 60px;
+            box-shadow: 0 4px 24px rgba(60,60,120,0.08);
+            border-radius: 18px;
+        }
+        .summary-btn {
+            font-size: 1.5rem;
+            padding: 1.5rem;
+            margin: 1rem 0;
+        }
+        .back-btn {
+            margin-bottom: 1.5rem;
+        }
+    </style>
+</head>
+<body>
+    {% include 'analyzer/navbar.html' %}
+    <div class="container">
+        <a href="/analyze/" class="btn btn-link back-btn"><i class="fa fa-arrow-left"></i> Back to Upload</a>
+        <div class="card main-card p-4 text-center">
+            <h1 class="mb-4" style="color:#3b3b6d;"><i class="fa fa-list-check"></i> Choose Summary Type</h1>
+            <a href="/analyze/data/?file={{ filename }}" class="btn btn-primary summary-btn w-100"><i class="fa fa-table"></i> Data Summary</a>
+            <a href="/analyze/graph/?file={{ filename }}" class="btn btn-success summary-btn w-100"><i class="fa fa-chart-bar"></i> Graph Summary</a>
+        </div>
+        <footer class="text-center mt-5 mb-3 text-muted">
+            &copy; 2025 CSV Insight Lab &mdash; Built with Django, pandas, matplotlib, scikit-learn
+        </footer>
+    </div>
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/js/bootstrap.bundle.min.js"></script>
+</body>
+</html> 

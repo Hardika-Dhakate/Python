@@ -1,0 +1,177 @@
+{% extends 'analyzer/base.html' %}
+
+{% block content %}
+<div style="max-width: 1000px; margin: 0 auto; padding: 2rem 1rem;">
+  <!-- Header -->
+  <div class="notion-header text-center" style="margin-bottom: 3rem;">
+    <div class="notion-block" style="animation: fadeInUp 1s ease-out;">
+      <div class="d-flex align-center mb-3">
+        <div class="notion-icon blue" style="width: 64px; height: 64px; font-size: 2rem;">
+          <i class="fas fa-user-circle"></i>
+        </div>
+        <div style="flex: 1; text-align: left; margin-left: 1rem;">
+          <h1 class="notion-title" style="margin: 0 0 0.5rem 0;">{{ user.username }}</h1>
+          <p style="color: var(--notion-text-secondary); margin: 0 0 0.25rem 0;">
+            Member since {{ user.date_joined|date:"F j, Y" }}
+          </p>
+          <p style="color: var(--notion-text-tertiary); margin: 0; font-size: 0.9rem;">
+            Last login: {{ user.last_login|date:"F j, Y g:i A"|default:"Never" }}
+          </p>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  {% if stats %}
+  <!-- Stats Grid -->
+  <div class="notion-section">
+    <h2 class="notion-section-title">
+      <i class="fas fa-chart-pie" style="color: var(--notion-blue); margin-right: 0.5rem;"></i>
+      Your Statistics
+    </h2>
+    
+    <div class="grid grid-4">
+      <div class="notion-block text-center" style="animation: fadeInUp 0.6s ease-out 0.4s both;">
+        <div class="notion-icon blue mb-3" style="margin: 0 auto 1rem auto;">
+          <i class="fas fa-upload"></i>
+        </div>
+        <h3 style="margin: 0 0 0.5rem 0; font-size: 2rem;">{{ stats.total_uploads }}</h3>
+        <p style="margin: 0; color: var(--notion-text-secondary);">Files Uploaded</p>
+      </div>
+      
+      <div class="notion-block text-center" style="animation: fadeInUp 0.6s ease-out 0.5s both;">
+        <div class="notion-icon green mb-3" style="margin: 0 auto 1rem auto;">
+          <i class="fas fa-chart-bar"></i>
+        </div>
+        <h3 style="margin: 0 0 0.5rem 0; font-size: 2rem;">{{ stats.total_analyses }}</h3>
+        <p style="margin: 0; color: var(--notion-text-secondary);">Analyses Performed</p>
+      </div>
+      
+      <div class="notion-block text-center" style="animation: fadeInUp 0.6s ease-out 0.6s both;">
+        <div class="notion-icon red mb-3" style="margin: 0 auto 1rem auto;">
+          <i class="fas fa-chart-line"></i>
+        </div>
+        <h3 style="margin: 0 0 0.5rem 0; font-size: 2rem;">{{ stats.total_forecasts }}</h3>
+        <p style="margin: 0; color: var(--notion-text-secondary);">Forecasts Created</p>
+      </div>
+      
+      
+    </div>
+  </div>
+
+  <!-- Recent Activity -->
+  <div class="notion-section">
+    <h2 class="notion-section-title">
+      <i class="fas fa-history" style="color: var(--notion-blue); margin-right: 0.5rem;"></i>
+      Recent Activity
+    </h2>
+    
+    {% if stats.recent_activity %}
+      <div class="activity-list">
+        {% for activity in stats.recent_activity %}
+        <div class="notion-block" >
+          <div class="d-flex align-center">
+            <div class="notion-icon gray">
+              {% if activity.activity_type == 'login' %}
+                <i class="fas fa-sign-in-alt"></i>
+              {% elif activity.activity_type == 'upload' %}
+                <i class="fas fa-upload"></i>
+              {% elif activity.activity_type == 'analysis' %}
+                <i class="fas fa-chart-bar"></i>
+              {% elif activity.activity_type == 'forecast' %}
+                <i class="fas fa-chart-line"></i>
+              {% elif activity.activity_type == 'download' %}
+                <i class="fas fa-download"></i>
+              {% else %}
+                <i class="fas fa-info-circle"></i>
+              {% endif %}
+            </div>
+            <div style="flex: 1; margin-left: 1rem;">
+              <p style="margin: 0 0 0.25rem 0; color: var(--notion-text);">{{ activity.description }}</p>
+              <p style="margin: 0; color: var(--notion-text-secondary); font-size: 0.9rem;">
+                {{ activity.created_at|date:"M j, Y g:i A" }}
+              </p>
+            </div>
+          </div>
+        </div>
+        {% endfor %}
+      </div>
+      
+    {% else %}
+      <div class="notion-block text-center" ">
+        <div class="notion-icon gray mb-3" style="margin: 0 auto 1rem auto; width: 48px; height: 48px; font-size: 1.5rem;">
+          <i class="fas fa-info-circle"></i>
+        </div>
+        <p style="color: var(--notion-text-secondary); margin: 0;">No recent activity to show.</p>
+      </div>
+    {% endif %}
+  </div>
+  {% endif %}
+
+  <!-- Profile Actions -->
+  <div class="notion-section text-center">
+    <div class="notion-block" style="animation: fadeInUp 0.8s ease-out 1.0s both;">
+      <h2 style="margin-bottom: 1.5rem;">Quick Actions</h2>
+      <div class="d-flex justify-center" style="gap: 1rem; flex-wrap: wrap;">
+        <a href="/analyze/" class="btn btn-primary">
+          <i class="fas fa-upload"></i>
+          Upload New File
+        </a>
+        <a href="/workspace/" class="btn btn-secondary">
+          <i class="fas fa-briefcase"></i>
+          View Workspace
+        </a>
+        <a href="/tutorial/" class="btn btn-secondary">
+          <i class="fas fa-book"></i>
+          View Tutorial
+        </a>
+        <a href="{% url 'logout' %}" class="btn btn-danger">
+          <i class="fas fa-sign-out-alt"></i>
+          Sign Out
+        </a>
+      </div>
+    </div>
+  </div>
+</div>
+
+<style>
+@keyframes fadeInUp {
+  from {
+    opacity: 0;
+    transform: translateY(30px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+.activity-list {
+  display: flex;
+  flex-direction: column;
+  gap: 1rem;
+}
+
+@media (max-width: 768px) {
+  .grid-4 {
+    grid-template-columns: repeat(2, 1fr);
+  }
+  
+  .d-flex.justify-center {
+    flex-direction: column;
+    align-items: center;
+  }
+  
+  .d-flex.justify-center .btn {
+    width: 100%;
+    max-width: 300px;
+  }
+}
+
+@media (max-width: 480px) {
+  .grid-4 {
+    grid-template-columns: 1fr;
+  }
+}
+</style>
+{% endblock %} 

@@ -1,0 +1,434 @@
+{% extends 'analyzer/base.html' %}
+{% block title %}Prediction Tool | CSV Insight Lab{% endblock %}
+
+{% block content %}
+<div class="notion-container">
+  <div class="notion-section">
+    <h1 class="section-title">AI Prediction Tool</h1>
+    <p class="section-subtitle">Select your data and train machine learning models for predictions</p>
+    <p class="section-subtitle">Note: Predictions are estimates and may not be fully accurate.</p>
+
+    
+    {% if messages %}
+      <div class="messages">
+        {% for message in messages %}
+          <div class="alert alert-{{ message.tags }}">
+            {{ message }}
+          </div>
+        {% endfor %}
+      </div>
+    {% endif %}
+
+    <form method="POST" class="prediction-form">
+      {% csrf_token %}
+      
+      <!-- Step 1: Select CSV File -->
+      <div class="form-step" id="step1">
+        <h3 class="step-title">Step 1: Select Your Dataset</h3>
+        <div class="form-group">
+          <label for="csv_file">Choose a CSV file:</label>
+          <select name="csv_file" id="csv_file" class="form-control" required>
+            <option value="">Select a CSV file...</option>
+            {% for csv_file in csv_files %}
+              <option value="{{ csv_file.id }}" {% if selected_csv_id and csv_file.id == selected_csv_id %}selected{% endif %}>
+                {{ csv_file.original_filename }}
+              </option>
+            {% endfor %}
+          </select>
+        </div>
+        <button type="button" class="notion-button primary" onclick="loadColumns()">Load Columns</button>
+      </div>
+
+      <!-- Step 2: Select Dependent Column -->
+      <div class="form-step" id="step2" style="display: none;">
+        <h3 class="step-title">Step 2: Select Target Column (Dependent Variable)</h3>
+        <div class="form-group">
+          <label for="dependent_column">Choose the column you want to predict:</label>
+          <select name="dependent_column" id="dependent_column" class="form-control" required>
+            <option value="">Select dependent column...</option>
+          </select>
+        </div>
+        <div class="form-group">
+          <label for="dependent_type">Data type of the target column:</label>
+          <select name="dependent_type" id="dependent_type" class="form-control" required onchange="updateModelOptions()">
+            <option value="">Select data type...</option>
+            <option value="numeric">Numeric (Continuous values like price, temperature)</option>
+            <option value="categorical">Categorical (Categories like color, status, class)</option>
+          </select>
+        </div>
+        <button type="button" class="notion-button secondary" onclick="previousStep(2)">Previous</button>
+        <button type="button" class="notion-button primary" onclick="nextStep(2)">Next</button>
+      </div>
+
+      <!-- Step 3: Select Independent Columns -->
+      <div class="form-step" id="step3" style="display: none;">
+        <h3 class="step-title">Step 3: Select Feature Columns (Independent Variables)</h3>
+        <div class="form-group">
+          <label>Choose the columns that will help predict your target:</label>
+          <div id="independent_columns_container" class="checkbox-group">
+            <!-- Checkboxes will be populated here -->
+          </div>
+        </div>
+        <button type="button" class="notion-button secondary" onclick="previousStep(3)">Previous</button>
+        <button type="button" class="notion-button primary" onclick="nextStep(3)">Next</button>
+      </div>
+
+      <!-- Step 4: Select Model -->
+      <div class="form-step" id="step4" style="display: none;">
+        <h3 class="step-title">Step 4: Choose Your Model</h3>
+        <div class="form-group">
+          <label for="model_type">Select the appropriate model:</label>
+          <select name="model_type" id="model_type" class="form-control" required>
+            <option value="">Select model...</option>
+            <!-- Options will be populated based on data type -->
+          </select>
+        </div>
+        
+        <div class="model-info" id="model_info">
+          <!-- Model information will be displayed here -->
+        </div>
+        
+        <button type="button" class="notion-button secondary" onclick="previousStep(4)">Previous</button>
+        <button type="submit" class="notion-button primary">Train Model</button>
+      </div>
+    </form>
+
+    <!-- Results Section -->
+    {% if results %}
+    <div class="results-section">
+      <h3 class="section-title">Model Results</h3>
+      
+      <div class="result-card">
+        <h4>Model Information</h4>
+        <p><strong>Model Type:</strong> {{ results.model_type|title }}</p>
+        <p><strong>Target Column:</strong> {{ results.dependent_column }}</p>
+        <p><strong>Feature Columns:</strong> {{ results.independent_columns|join:", " }}</p>
+        <p><strong>Data Type:</strong> {{ results.dependent_type|title }}</p>
+        <p><strong>Total Samples:</strong> {{ results.total_samples }}</p>
+        
+        {% if metrics %}
+          <h4>Performance Metrics</h4>
+          {% if results.dependent_type == 'numeric' %}
+            <p><strong>R² Score:</strong> {{ metrics.r2_score }}</p>
+            <p><strong>Mean Squared Error:</strong> {{ metrics.mse }}</p>
+            <p><strong>Root Mean Squared Error:</strong> {{ metrics.rmse }}</p>
+          {% else %}
+            <p><strong>Accuracy:</strong> {{ metrics.accuracy }}</p>
+          {% endif %}
+        {% endif %}
+      </div>
+      {% if predictions_table %}
+    <h3>Predicted vs Actual Values (First 20 Rows)</h3>
+    <div class="table-responsive">
+        {{ predictions_table|safe }}
+    </div>
+    
+{% endif %}
+
+    </div>
+    {% endif %}
+  </div>
+</div>
+
+<style>
+.prediction-form {
+  max-width: 800px;
+  margin: 0 auto;
+}
+
+.form-step {
+  background: white;
+  padding: 30px;
+  border-radius: 12px;
+  box-shadow: 0 4px 6px rgba(0, 0, 0, 0.1);
+  margin-bottom: 30px;
+}
+
+.step-title {
+  color: #333;
+  margin-bottom: 20px;
+  font-size: 1.5rem;
+  font-weight: 600;
+}
+
+.form-group {
+  margin-bottom: 20px;
+}
+
+.form-group label {
+  display: block;
+  margin-bottom: 8px;
+  font-weight: 500;
+  color: #555;
+}
+
+.form-control {
+  width: 100%;
+  padding: 12px;
+  border: 2px solid #e1e5e9;
+  border-radius: 8px;
+  font-size: 16px;
+  transition: border-color 0.3s ease;
+}
+
+.form-control:focus {
+  outline: none;
+  border-color: #007bff;
+  box-shadow: 0 0 0 3px rgba(0, 123, 255, 0.1);
+}
+
+.checkbox-group {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(200px, 1fr));
+  gap: 10px;
+  margin-top: 10px;
+}
+
+.checkbox-item {
+  display: flex;
+  align-items: center;
+  padding: 10px;
+  border: 2px solid #e1e5e9;
+  border-radius: 8px;
+  cursor: pointer;
+  transition: all 0.3s ease;
+}
+
+.checkbox-item:hover {
+  border-color: #007bff;
+  background-color: #f8f9fa;
+}
+
+.checkbox-item input[type="checkbox"] {
+  margin-right: 10px;
+}
+
+.model-info {
+  background: #f8f9fa;
+  padding: 20px;
+  border-radius: 8px;
+  margin-top: 20px;
+  border-left: 4px solid #007bff;
+}
+
+.results-section {
+  margin-top: 40px;
+}
+
+.result-card {
+  background: white;
+  padding: 25px;
+  border-radius: 12px;
+  box-shadow: 0 4px 6px rgba(0, 0, 0, 0.1);
+  margin-bottom: 20px;
+}
+
+.result-card h4 {
+  color: #333;
+  margin-bottom: 15px;
+  font-size: 1.2rem;
+}
+
+.result-card p {
+  margin: 8px 0;
+  color: #555;
+}
+
+.alert {
+  padding: 15px;
+  margin-bottom: 20px;
+  border-radius: 8px;
+  border: 1px solid transparent;
+}
+
+.alert-success {
+  background-color: #d4edda;
+  border-color: #c3e6cb;
+  color: #155724;
+}
+
+.alert-error {
+  background-color: #f8d7da;
+  border-color: #f5c6cb;
+  color: #721c24;
+}
+
+.alert-info {
+  background-color: #d1ecf1;
+  border-color: #bee5eb;
+  color: #0c5460;
+}
+</style>
+
+<script>
+let currentStep = 1;
+let columns = [];
+let columnTypes = {};
+
+// Auto-load columns if file is pre-selected
+document.addEventListener('DOMContentLoaded', function() {
+    const csvFileSelect = document.getElementById('csv_file');
+    if (csvFileSelect.value) {
+        loadColumns();
+    }
+});
+
+function loadColumns() {
+  const csvFileId = document.getElementById('csv_file').value;
+  if (!csvFileId) {
+    alert('Please select a CSV file first.');
+    return;
+  }
+  
+  // Show loading state
+  const button = event.target;
+  const originalText = button.textContent;
+  button.textContent = 'Loading...';
+  button.disabled = true;
+  
+  // Make AJAX call to get columns
+  fetch(`/api/get-csv-columns/?csv_file_id=${csvFileId}`)
+    .then(response => response.json())
+    .then(data => {
+      if (data.error) {
+        alert('Error: ' + data.error);
+        return;
+      }
+      
+      columns = data.columns;
+      columnTypes = data.column_types;
+      populateDependentColumns();
+      showStep(2);
+    })
+    .catch(error => {
+      console.error('Error:', error);
+      alert('Error loading columns. Please try again.');
+    })
+    .finally(() => {
+      button.textContent = originalText;
+      button.disabled = false;
+    });
+}
+
+function nextStep(step) {
+  if (step === 2) {
+    // Validate dependent column and type
+    const dependentColumn = document.getElementById('dependent_column').value;
+    const dependentType = document.getElementById('dependent_type').value;
+    
+    if (!dependentColumn || !dependentType) {
+      alert('Please select both dependent column and data type.');
+      return;
+    }
+    
+    populateIndependentColumns();
+    showStep(3);
+  } else if (step === 3) {
+    // Validate independent columns
+    const selectedColumns = document.querySelectorAll('input[name="independent_columns"]:checked');
+    if (selectedColumns.length === 0) {
+      alert('Please select at least one independent column.');
+      return;
+    }
+    
+    populateModelOptions();
+    showStep(4);
+  }
+}
+
+function previousStep(step) {
+  if (step === 2) {
+    showStep(1);
+  } else if (step === 3) {
+    showStep(2);
+  } else if (step === 4) {
+    showStep(3);
+  }
+}
+
+function showStep(step) {
+  // Hide all steps
+  for (let i = 1; i <= 4; i++) {
+    document.getElementById(`step${i}`).style.display = 'none';
+  }
+  
+  // Show current step
+  document.getElementById(`step${step}`).style.display = 'block';
+  currentStep = step;
+}
+
+function populateDependentColumns() {
+  const select = document.getElementById('dependent_column');
+  select.innerHTML = '<option value="">Select dependent column...</option>';
+  
+  columns.forEach(column => {
+    const option = document.createElement('option');
+    option.value = column;
+    option.textContent = `${column} (${columnTypes[column] || 'unknown'})`;
+    select.appendChild(option);
+  });
+}
+
+function populateIndependentColumns() {
+  const container = document.getElementById('independent_columns_container');
+  const dependentColumn = document.getElementById('dependent_column').value;
+  
+  container.innerHTML = '';
+  
+  columns.forEach(column => {
+    if (column !== dependentColumn) {
+      const div = document.createElement('div');
+      div.className = 'checkbox-item';
+      div.innerHTML = `
+        <input type="checkbox" name="independent_columns" value="${column}" id="col_${column}">
+        <label for="col_${column}">${column}</label>
+      `;
+      container.appendChild(div);
+    }
+  });
+}
+
+function updateModelOptions() {
+  const dependentType = document.getElementById('dependent_type').value;
+  const modelSelect = document.getElementById('model_type');
+  const modelInfo = document.getElementById('model_info');
+  
+  modelSelect.innerHTML = '<option value="">Select model...</option>';
+  modelInfo.innerHTML = '';
+  
+  if (dependentType === 'numeric') {
+    const numericModels = [
+      { value: 'linear', text: 'Linear Regression', info: 'Best for linear relationships between variables.' },
+      { value: 'polynomial', text: 'Polynomial Regression', info: 'Best for curved relationships and non-linear patterns.' },
+      { value: 'multiple', text: 'Multiple Linear Regression', info: 'Best when you have multiple independent variables.' }
+    ];
+    
+    numericModels.forEach(model => {
+      const option = document.createElement('option');
+      option.value = model.value;
+      option.textContent = model.text;
+      modelSelect.appendChild(option);
+    });
+    
+    modelInfo.innerHTML = '<strong>Numeric Models:</strong> These models predict continuous values like prices, temperatures, or scores.';
+  } else if (dependentType === 'categorical') {
+    const categoricalModels = [
+      { value: 'knn', text: 'K-Nearest Neighbors (KNN)', info: 'Best for classification tasks with clear patterns.' }
+    ];
+    
+    categoricalModels.forEach(model => {
+      const option = document.createElement('option');
+      option.value = model.value;
+      option.textContent = model.text;
+      modelSelect.appendChild(option);
+    });
+    
+    modelInfo.innerHTML = '<strong>Categorical Models:</strong> These models predict categories or classes like colors, statuses, or types.';
+  }
+}
+
+function populateModelOptions() {
+  updateModelOptions();
+}
+</script>
+{% endblock %}

@@ -1,0 +1,128 @@
+{% extends 'analyzer/base.html' %}
+
+{% block title %}Features - CSV Insight Lab{% endblock %}
+
+{% block content %}
+<div class="notion-container">
+    <!-- Header Section -->
+    <div class="notion-header">
+        <h1 class="notion-title">Features</h1>
+        <p class="notion-subtitle">Discover all the powerful capabilities of CSV Insight Lab</p>
+    </div>
+
+    <!-- Core Features Section -->
+    <div class="notion-section">
+        
+        <div class="notion-grid">
+            <!-- CSV Upload & Analysis -->
+            <div class="notion-block" >
+                <div class="feature-icon">
+                    <i class="fas fa-upload"></i>
+                </div>
+                <h3>CSV Upload & Analysis</h3>
+                <p>Upload any CSV file and get instant data insights</p>
+                <ul>
+                    <li>Support for all CSV formats</li>
+                    <li>Automatic data type detection</li>
+                    <li>Preview data before analysis</li>
+                    <li>Secure file handling</li>
+                </ul>
+            </div>
+
+            <!-- Data Summary & Statistics -->
+            <div class="notion-block" >
+                <div class="feature-icon">
+                    <i class="fas fa-chart-bar"></i>
+                </div>
+                <h3>Data Summary & Statistics</h3>
+                <p>Comprehensive statistical analysis of your data</p>
+                <ul>
+                    <li>Summary statistics (mean, median, mode)</li>
+                    <li>Data type information</li>
+                    <li>Missing value detection</li>
+                    <li>Outlier identification</li>
+                    <li>Machine learning suggestions</li>
+                </ul>
+            </div>
+
+            <!-- Interactive Visualizations -->
+            <div class="notion-block" >
+                <div class="feature-icon">
+                    <i class="fas fa-chart-line"></i>
+                </div>
+                <h3>Interactive Visualizations</h3>
+                <p>Beautiful charts and graphs to understand your data</p>
+                <ul>
+                    <li>Histograms for distribution analysis</li>
+                    <li>Box plots for outlier detection</li>
+                    <li>Scatter plots for relationships</li>
+                    <li>Correlation heatmaps</li>
+                    <li>Custom graph generation</li>
+                    <li>Color customization options</li>
+                </ul>
+            </div>
+
+            <!-- Smart Data Cleaning -->
+            <div class="notion-block" >
+                <div class="feature-icon">
+                    <i class="fas fa-broom"></i>
+                </div>
+                <h3>Smart Data Cleaning</h3>
+                <p>Clean and prepare your data for analysis</p>
+                <ul>
+                    <li>Duplicate row detection and removal</li>
+                    <li>Missing value imputation (mean, median, mode)</li>
+                    <li>Column type conversion</li>
+                    <li>Data preview before and after cleaning</li>
+                    <li>Download cleaned CSV files</li>
+                    <li>Replace original with cleaned data</li>
+                </ul>
+            </div>
+
+            <!-- Universal Forecasting -->
+            <div class="notion-block">
+                <div class="feature-icon">
+                    <i class="fas fa-mobile-alt"></i>
+                </div>
+                <h3>Universal Forecasting</h3>
+                <p>Predict future values using advanced machine learning</p>
+                <ul>
+                    <li>Smart model selection wizard</li>
+                    <li>Support for regression and classification</li>
+                    <li>Multiple ML algorithms (Linear, Polynomial, KNN)</li>
+                    <li>AI-powered model recommendations</li>
+                    <li>Interactive prediction tool</li>
+                    <li>Beautiful forecast visualizations</li>
+                </ul>
+            </div>
+
+            <!-- Personal Workspace -->
+            <div class="notion-block" >
+                <div class="feature-icon">
+                    <i class="fas fa-briefcase"></i>
+                </div>
+                <h3>Personal Workspace</h3>
+                <p>Manage and track all your analyses</p>
+                <ul>
+                    <li>Save uploaded files securely</li>
+                    <li>Track analysis history</li>
+                    <li>View past predictions</li>
+                    <li>Download previous results</li>
+                    <li>Organize your data science projects</li>
+                </ul>
+            </div>
+        </div>
+    </div>
+
+
+
+    <!-- Call to Action -->
+    <div class="notion-section text-center">
+        <div class="cta-block">
+            <h2>Ready to Get Started?</h2>
+            <p>Upload your first CSV file and discover the power of data science</p>
+            <a href="{% url 'upload_csv' %}" class="notion-button primary">Start Analyzing</a>
+        </div>
+    </div>
+</div>
+{% endblock %} 

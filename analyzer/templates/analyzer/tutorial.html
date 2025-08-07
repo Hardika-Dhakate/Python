@@ -1,0 +1,136 @@
+{% extends 'analyzer/base.html' %}
+{% block title %}Tutorial | DataInsight{% endblock %}
+
+{% block content %}
+<div class="notion-container">
+  <!-- Header -->
+  <div class="notion-header text-center">
+    <h1 class="notion-title">
+      <i class="fas fa-graduation-cap" style="color: var(--notion-blue); margin-right: 0.5rem;"></i>
+      How to Use DataInsight
+    </h1>
+    <p class="notion-subtitle">
+      Master data analysis in minutes with our step-by-step guide
+    </p>
+  </div>
+
+  <!-- Tutorial Steps -->
+  <div class="notion-section">
+    <h2 class="section-title">
+      <i class="fas fa-list-ol" style="color: var(--notion-blue); margin-right: 0.5rem;"></i>
+      Step-by-Step Guide
+    </h2>
+    
+    <div class="notion-grid">
+      <!-- Step 1 -->
+      <div class="notion-block" style="animation: fadeInUp 0.6s ease-out 0.2s both;">
+        <div class="d-flex align-start">
+          <div class="notion-icon blue me-3" style="flex-shrink: 0;">
+            <span style="font-weight: 600;">1</span>
+          </div>
+          <div>
+            <h3 style="margin-bottom: 0.5rem; font-size: 1.2rem;">Upload your CSV file</h3>
+            <p style="color: var(--notion-text-secondary); margin: 0;">Go to the Upload page and select your CSV file. Click Upload & Analyze to get started.</p>
+          </div>
+        </div>
+      </div>
+
+      <!-- Step 2 -->
+      <div class="notion-block" style="animation: fadeInUp 0.6s ease-out 0.4s both;">
+        <div class="d-flex align-start">
+          <div class="notion-icon blue me-3" style="flex-shrink: 0;">
+            <span style="font-weight: 600;">2</span>
+          </div>
+          <div>
+            <h3 style="margin-bottom: 0.5rem; font-size: 1.2rem;">Choose your analysis</h3>
+            <p style="color: var(--notion-text-secondary); margin: 0;">Select Data Summary for statistics and ML, Graph Summary for visualizations, Data Cleaning to clean your data, or Time Series Forecast to predict future trends.</p>
+          </div>
+        </div>
+      </div>
+
+      <!-- Step 3 -->
+      <div class="notion-block" style="animation: fadeInUp 0.6s ease-out 0.6s both;">
+        <div class="d-flex align-start">
+          <div class="notion-icon blue me-3" style="flex-shrink: 0;">
+            <span style="font-weight: 600;">3</span>
+          </div>
+          <div>
+            <h3 style="margin-bottom: 0.5rem; font-size: 1.2rem;">Data Summary</h3>
+            <p style="color: var(--notion-text-secondary); margin: 0;">See columns, preview, summary statistics, missing values, outlier detection, and machine learning suggestions.</p>
+          </div>
+        </div>
+      </div>
+
+      <!-- Step 4 -->
+      <div class="notion-block" style="animation: fadeInUp 0.6s ease-out 0.8s both;">
+        <div class="d-flex align-start">
+          <div class="notion-icon blue me-3" style="flex-shrink: 0;">
+            <span style="font-weight: 600;">4</span>
+          </div>
+          <div>
+            <h3 style="margin-bottom: 0.5rem; font-size: 1.2rem;">Graph Summary</h3>
+            <p style="color: var(--notion-text-secondary); margin: 0;">View histograms, boxplots, scatter plots, and correlation heatmaps for your data.</p>
+          </div>
+        </div>
+      </div>
+
+      <!-- Step 5 -->
+      <div class="notion-block" style="animation: fadeInUp 0.6s ease-out 1.0s both;">
+        <div class="d-flex align-start">
+          <div class="notion-icon blue me-3" style="flex-shrink: 0;">
+            <span style="font-weight: 600;">5</span>
+          </div>
+          <div>
+            <h3 style="margin-bottom: 0.5rem; font-size: 1.2rem;">Data Cleaning</h3>
+            <p style="color: var(--notion-text-secondary); margin: 0;">Impute missing values, change column types, remove duplicates, preview, and download your cleaned CSV.</p>
+          </div>
+        </div>
+      </div>
+
+      <!-- Step 6 -->
+      <div class="notion-block" style="animation: fadeInUp 0.6s ease-out 1.2s both;">
+        <div class="d-flex align-start">
+          <div class="notion-icon blue me-3" style="flex-shrink: 0;">
+            <span style="font-weight: 600;">6</span>
+          </div>
+          <div>
+            <h3 style="margin-bottom: 0.5rem; font-size: 1.2rem;">Time Series Forecast</h3>
+            <p style="color: var(--notion-text-secondary); margin: 0;">Predict future trends in your data! Select a date column and a numeric column to forecast. Get AI-powered insights about trends and predictions.</p>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- Features Grid -->
+  <div class="notion-section">
+    <div class="notion-grid">
+      <div class="notion-block" style="background: var(--notion-green-bg); border-color: var(--notion-green); animation: fadeInUp 0.6s ease-out 1.4s both;">
+        <div class="d-flex align-center mb-3">
+          <div class="notion-icon green me-3">
+            <i class="fas fa-star"></i>
+          </div>
+          <h3 style="margin: 0; color: var(--notion-green);">New Feature</h3>
+        </div>
+        <p style="color: var(--notion-text-secondary); margin: 0;">
+          Try our new Time Series Forecasting feature! Upload any CSV with date and numeric columns to predict future trends using machine learning.
+        </p>
+      </div>
+      
+      <div class="notion-block" style="background: var(--notion-purple-bg); border-color: var(--notion-purple); animation: fadeInUp 0.6s ease-out 1.6s both;">
+        <div class="d-flex align-center mb-3">
+          <div class="notion-icon purple me-3">
+            <i class="fas fa-lightbulb"></i>
+          </div>
+          <h3 style="margin: 0; color: var(--notion-purple);">Pro Tips</h3>
+        </div>
+        <ul style="color: var(--notion-text-secondary); margin: 0; padding-left: 1.2rem;">
+          <li>Use descriptive column names for better analysis</li>
+          <li>Clean your data before analysis for accurate results</li>
+          <li>Try different visualization types to find insights</li>
+        </ul>
+      </div>
+    </div>
+  </div>
+</div>
+{% endblock %} 

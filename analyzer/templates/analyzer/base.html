@@ -1,0 +1,40 @@
+{% load static %}
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>{% block title %}DataInsight{% endblock %}</title>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0-beta3/css/all.min.css">
+    <link rel="stylesheet" href="{% static 'analyzer/style.css' %}">
+    {% block extra_css %}{% endblock %}
+</head>
+<body>
+    {% include 'analyzer/navbar.html' %}
+    
+    <main class="main-content">
+        {% block content %}{% endblock %}
+    </main>
+    
+    <footer>
+        <div class="d-flex justify-center mb-2">
+            <a href="/">Home</a>
+            <a href="/analyze/">Upload</a>
+            <a href="/tutorial/">Tutorial</a>
+            <a href="/glossary/">Glossary</a>
+            {% if user.is_authenticated %}
+                <a href="/workspace/">Workspace</a>
+            {% endif %}
+        </div>
+        <div class="social-icons">
+            <a href="#" title="Twitter"><i class="fab fa-twitter"></i></a>
+            <a href="#" title="GitHub"><i class="fab fa-github"></i></a>
+            <a href="#" title="LinkedIn"><i class="fab fa-linkedin-in"></i></a>
+            <a href="#" title="YouTube"><i class="fab fa-youtube"></i></a>
+        </div>
+        <div>© {{ now|date:'Y' }} DataInsight. All rights reserved.</div>
+    </footer>
+    
+    {% block extra_js %}{% endblock %}
+</body>
+</html> 
